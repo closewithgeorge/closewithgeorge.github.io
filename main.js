@@ -12501,6 +12501,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { name: "Angelic Perez", quote: "George made selling our home a refreshingly smooth process. Thanks to his marketing strategy we had a seamless closing." },
     { name: "Karen Sanchez", quote: "George is the best realtor! He made us feel comfortable and made the home buying process possible for our family." }
   ];
+  function HomepageSummary({ sectionId }) {
+    const ref = import_react29.useRef(null);
+    import_react29.useLayoutEffect(() => {
+      const source = document.getElementById(sectionId);
+      const slot = ref.current;
+      if (!source || !slot) return;
+      const nodes = Array.from(source.childNodes);
+      slot.append(...nodes);
+      return () => source.append(...nodes);
+    }, [sectionId]);
+    return (0, import_jsx_runtime27.jsx)("section", { className: "gl-search-info", ref, "aria-label": sectionId === "brokerage-summary" ? "Business details" : void 0, "aria-labelledby": sectionId === "buyer-summary" ? "buyer-summary-heading" : void 0 });
+  }
   function App() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { width: "phone", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { src: logo_default, className: "gl-logo", alt: "George Villegas, Real Estate Agent logo" }),
@@ -12513,11 +12525,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           intro: "I'm passionate about helping clients achieve their real estate goals, from first-time homebuyers to seasoned investors. I specialize in providing a smooth, personalized experience through clear communication, strong negotiation, and results that matter. Whether you're purchasing your first home or expanding your investment portfolio, I'm here to guide you every step of the way."
         }
       ),
+      (0, import_jsx_runtime27.jsx)(HomepageSummary, { sectionId: "brokerage-summary" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(jo, { src: portrait_default, alt: "George Jr Villegas", caption: "George Jr Villegas, real estate advisor and landlord." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "Start here", heading: "Book a free consultation", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "Tell George what you are looking for and he will be in touch shortly." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "gl-links", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Eo, { href: consult, variant: "primary", pill: true, children: "Book a free consultation" }) })
       ] }),
+      (0, import_jsx_runtime27.jsx)(HomepageSummary, { sectionId: "buyer-summary" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "Client moments", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(on, { label: "Client moments", title: "Client moments", layout: "strip", items: moments }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "What clients say", heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Ho, { children: reviews.map((review) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Bo, { name: review.name, detail: review.quote }, review.name)) }),
